@@ -2,7 +2,8 @@ set(CMAKE_CXX_STANDARD 26)
 
 set(SOURCES days.hpp day1/day1.c
         vector_h.hpp
-        dict_h.hpp)
+        dict_h.hpp
+        day2/day2.c)
 
 add_library(aoc2026lib STATIC ${SOURCES})
 
