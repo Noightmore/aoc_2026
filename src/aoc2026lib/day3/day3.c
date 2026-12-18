@@ -9,15 +9,20 @@
 #define EXAMPLES_FOLDER "../src/aoc2026lib/day3/examples"
 typedef long long ll;
 
-int find_recs(char **line_matrix, int row_count, int row_length) {
+int find_recs(char **line_matrix, const int row_count, const int row_length) {
     ll count = 0;
+    // go through each row
     for (int row_index = 0; row_index < row_count; row_index++) {
+        // look for # in a row
         for (int row_value_index = 0; row_value_index < row_length; row_value_index++) {
            if (line_matrix[row_index][row_value_index] == '#') {
+               // # found, search rows below for another # in the same column
                for (int search_rows_index = row_index+1; search_rows_index < row_count; search_rows_index++) {
                    if (line_matrix[search_rows_index][row_value_index] == '#') {
+                       // if found in the same column below, search for another # in the same row as the found one
                        for (int search_line_values_index = row_value_index+1; search_line_values_index < row_length; search_line_values_index++) {
                            if (line_matrix[row_index][search_line_values_index] == '#') {
+                                 // if found in the same row, search for another # in the same column as the original found one
                                if (line_matrix[search_rows_index][search_line_values_index] == '#') {
                                    count++;
                                }
