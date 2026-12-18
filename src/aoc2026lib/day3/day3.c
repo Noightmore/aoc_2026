@@ -7,6 +7,7 @@
 #include <string.h>
 
 #define EXAMPLES_FOLDER "../src/aoc2026lib/day3/examples"
+#define REAL_FOLDER "../src/aoc2026lib/day3/real"
 typedef long long ll;
 
 int find_recs(char **line_matrix, const int row_count, const int row_length) {
@@ -31,6 +32,35 @@ int find_recs(char **line_matrix, const int row_count, const int row_length) {
                    }
                }
            }
+        }
+    }
+    return count;
+}
+
+int find_squares(char **line_matrix, const int row_count, const int row_length) {
+    ll count = 0;
+
+    // go through each row
+    for (int row_index = 0; row_index < row_count; row_index++) {
+        // look for # in a row
+        for (int row_value_index = 0; row_value_index < row_length; row_value_index++) {
+            if (line_matrix[row_index][row_value_index] == '#') {
+                // # found, search rows below for another # in the same column
+                for (int search_rows_index = row_index+1; search_rows_index < row_count; search_rows_index++) {
+                    // # found in the same column below!
+                    if (line_matrix[search_rows_index][row_value_index] == '#') {
+                        int offset = search_rows_index - row_index;
+                        int target_column = row_value_index + offset;
+                        // check bounds
+                        if (target_column < row_length &&
+                            line_matrix[search_rows_index][row_value_index] == '#' &&
+                            line_matrix[row_index][target_column] == '#' &&
+                            line_matrix[search_rows_index][target_column] == '#') {
+                            count++;
+                            }
+                    }
+                }
+            }
         }
     }
     return count;
@@ -73,7 +103,7 @@ void load_file(const char *path) {
     }
 
     // find squares:
-    int rec_count = find_recs(line_matrix, row_count, row_length);
+    int rec_count = find_squares(line_matrix, row_count, row_length);
     printf("Found %d squares\n", rec_count);
 
     free(line);
@@ -103,7 +133,9 @@ int visit(const char *path, const struct stat *sb,
 
 int day3_part1() {
     // Traverse the directory and process files
-    if (nftw(EXAMPLES_FOLDER, visit, 20, FTW_PHYS) == -1) {
+    char* folder_path = EXAMPLES_FOLDER;
+    folder_path = REAL_FOLDER; // Override with real folder path
+    if (nftw(folder_path, visit, 20, FTW_PHYS) == -1) {
         perror("nftw");
         return EXIT_FAILURE;
     }
